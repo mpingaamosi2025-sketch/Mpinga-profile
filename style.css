@@ -1,0 +1,125 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.slider-container {
+    position: relative;
+    width: 90%;
+    max-width: 600px;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Card Styling */
+.card {
+    min-width: 100%;
+    padding: 40px 20px;
+    background-color: #fff;
+    text-align: center;
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 1s ease;
+}
+
+.card img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+.card.active {
+    opacity: 1;
+    position: relative;
+}
+
+/* Navigation Arrows */
+.nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #0077cc;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 24px;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.nav:hover { opacity: 1; }
+.nav.left { left: 10px; }
+.nav.right { right: 10px; }
+
+/* Dot Navigation */
+.dots {
+    text-align: center;
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+}
+
+.dot {
+    height: 12px;
+    width: 12px;
+    margin: 0 6px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dot.active {
+    background-color: #0077cc;
+}
+
+/* Responsive */
+@media screen and (max-width: 600px) {
+    .card {
+        padding: 30px 15px;
+    }
+    .card img {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* Skill Bars */
+.skill {
+    margin: 20px 0;
+    text-align: left;
+}
+
+.skill span {
+    font-weight: bold;
+}
+
+.skill-bar {
+    width: 100%;
+    background-color: #e0e0e0;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 20px;
+    margin-top: 5px;
+}
+
+.skill-progress {
+    width: 0;
+    height: 100%;
+    background-color: #0077cc;
+    border-radius: 20px;
+    transition: width 1.5s ease;
+}
